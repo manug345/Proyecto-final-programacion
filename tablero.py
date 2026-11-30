@@ -30,7 +30,7 @@ class Tablero:
         pyxel.init(self.width, self.height, title="Demo de juego Pyxel",
                    display_scale=4)
         # Cargando el archivo pyxres con las imágenes
-        pyxel.load("assets/resources.pyxres")
+        pyxel.load("assets/practica_service_rush.pyxres")
         # Ejecutando el juego, esto llamará a los métodos update y draw en
         # cada frame, ver la API para más
         pyxel.run(self.update, self.draw)

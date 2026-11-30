@@ -77,9 +77,9 @@ class Juego:
             pyxel.quit()
         # Para mover al chef1
         if pyxel.btn(pyxel.KEY_LEFT):
-            self.chef.mover("izquierda", self)
+            self.chef1.mover("izquierda", self)
         if pyxel.btn(pyxel.KEY_RIGHT):
-            self.chef.mover("derecha", self)
+            self.chef2.mover("derecha", self)
 
     def draw(self):
         """Este es el método de pyxel que se ejecuta en cada iteración del

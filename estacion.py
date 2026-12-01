@@ -1,5 +1,5 @@
 import constantes
-import pyxel
+import pyxel  
 
 class Estacion:
     def __init__(self,tipo):
@@ -12,10 +12,13 @@ class Estacion:
         return constantes.SPRITES_CASILLAS[self.tipo]
         
     @tipo.setter
-    def tipo(self,tipo:str):
-        for casilla in constantes.SPRITES_CASILLAS:
-            if tipo.lower==casilla.lower:
-                self.__tipo=tipo
+    def tipo(self, tipo: str):
+        if not isinstance(tipo, str):
+            raise TypeError("El tipo debe ser un str")
+        elif tipo.lower() not in constantes.SPRITES_CASILLAS:
+            raise ValueError("Tipo de casilla no válido: " + tipo)
+        else:
+           self.__tipo = tipo.lower()
                 
                 
     def dibujar(self,x,y):

@@ -1,5 +1,5 @@
 
-from constantes import MAPA_COCINA,TAMANO_CASILLA,SPRITE_SUELO,SUELO,ALTO_TABLERO_COMANDAS
+from constantes import MAPA_COCINA,TAMANO_CASILLA,SPRITE_SUELO,SUELO,ALTO_TABLERO_COMANDAS, NUM_FILAS, NUM_COLUMNAS
 from estacion import Estacion
 import pyxel
 class Cocina:
@@ -33,5 +33,19 @@ class Cocina:
                 else:
                     elemento.dibujar(x,y)
                 posicion_columna=posicion_columna +1          
-            posicion_fila=posicion_fila+1   
+            posicion_fila=posicion_fila+1 
+
+    def es_suelo(self, x, y) -> bool:
+        columna = x // TAMANO_CASILLA
+        fila = (y - ALTO_TABLERO_COMANDAS) // TAMANO_CASILLA
+
+        if 0 <= fila < NUM_FILAS and 0 <= columna < NUM_COLUMNAS:
+            if self.cuadricula[fila][columna] is None:
+                return True
+            else:
+                return False
+        else:
+            return False
+
+        
                                 

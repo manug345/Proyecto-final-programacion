@@ -19,8 +19,8 @@ class Juego:
         self.width = width
         self.height = height
         # El tablero contendrá dos Chefs
-        self.chef1 = Chef(constantes.X_CHEF1_INICIAL, constantes.Y_CHEF1_INICIAL)
-        self.chef2=Chef(constantes.X_CHEF2_INICIAL,constantes.Y_CHEF2_INICIAL)
+        self.chef1 = Chef(constantes.X_CHEF1_INICIAL, constantes.Y_CHEF1_INICIAL, 1)
+        self.chef2 = Chef(constantes.X_CHEF2_INICIAL,constantes.Y_CHEF2_INICIAL,2)
         
         # En este init también necesitamos inicializar pyxel
         # Esta instrucción se usa para inicializar pyxel, ver la API para más
@@ -75,11 +75,26 @@ class Juego:
         # Para salir del juego
         if pyxel.btn(pyxel.KEY_Q):
             pyxel.quit()
-        # Para mover al chef1
+        # Para mover al chef2
         if pyxel.btn(pyxel.KEY_LEFT):
-            self.chef1.mover("izquierda", self)
+            self.chef2.mover("izquierda", self.cocina)
         if pyxel.btn(pyxel.KEY_RIGHT):
-            self.chef2.mover("derecha", self)
+            self.chef2.mover("derecha", self.cocina)
+        if pyxel.btn(pyxel.KEY_UP):
+            self.chef2.mover('arriba', self.cocina)
+        if pyxel.btn(pyxel.KEY_DOWN):
+            self.chef2.mover('abajo', self.cocina)
+
+        #Para mover al chef1
+        if pyxel.btn(pyxel.KEY_A):
+            self.chef1.mover("izquierda", self.cocina)
+        if pyxel.btn(pyxel.KEY_D):
+            self.chef1.mover("derecha", self.cocina)
+        if pyxel.btn(pyxel.KEY_W):
+            self.chef1.mover('arriba', self.cocina)
+        if pyxel.btn(pyxel.KEY_S):
+            self.chef1.mover('abajo', self.cocina)
+        
 
     def draw(self):
         """Este es el método de pyxel que se ejecuta en cada iteración del
@@ -93,6 +108,6 @@ class Juego:
         # Dibujando al chef.
         # Los parámetros de pyxel.blt son (x, y, tupla_sprite)
         # El * se usa para desempaquetar la tupla del sprite
-        pyxel.blt(self.chef1.x, self.chef1.y, *constantes.SPRITE_CHEF1,0)
-        pyxel.blt(self.chef2.x, self.chef2.y, *constantes.SPRITE_CHEF2,0)
+        pyxel.blt(self.chef1.x, self.chef1.y, *self.chef1.imagen, constantes.COLOR_TRANSPARENTE)
+        pyxel.blt(self.chef2.x, self.chef2.y, *self.chef2.imagen, constantes.COLOR_TRANSPARENTE)
         

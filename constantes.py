@@ -84,7 +84,7 @@ X_CHEF1_INICIAL = 88
 Y_CHEF1_INICIAL = 64
 X_CHEF2_INICIAL = 88
 Y_CHEF2_INICIAL = 128
-
+DIRECCIONES = ("izquierda", "derecha", "arriba", "abajo")
 
 
 # INGREDIENTES
